@@ -3,26 +3,25 @@ package clg.dkte;
 public class Program {
 
 	public static void main(String[] args) {
-
-		// Date d = new Date();
-		 //d.printDate();
+     
 		
-		System.out.println("------------------------Parameterless  Constructor-------------");
-		Employee emp1 = new Employee();
-		emp1.printRecord();
+		Human[] arr = new Human[4];
 		
-		System.out.println("------------------------Parameterized Constructor-------------");
-		Date dt3 = new Date(01, 9, 2009); 
+		arr[0] = new Human(10, 50, 150);
+		arr[1] = new Human(20, 60, 150);
+		arr[2] = new Human(30, 70, 789);
+		arr[3] = new Human(30, 78, 123);
 		
-		Employee emp = new Employee(1, " dhgjs", 10000, dt3 );
-		//emp.acceptRecord();
-		emp.printRecord();
+		/*for(int i = 0; i < 4; i++)
+		{
+			arr[i].display();
+		}*/
 		
-		System.out.println("------------------------Parameterized Constructor-------------");
-       Employee emp2 = new Employee();
-       emp2.acceptRecord();
-       emp2.printRecord();
-		
+		for(Human arr1 : arr)
+		{
+			arr1.display();
+			
+		}
 	}
 
 }

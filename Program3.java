@@ -1,46 +1,47 @@
-class Fraction3 implements Comparable<Fraction3>
+//Bounded Generic Type
+
+import java.util.ArrayList;
+
+class Box1<T extends Number>
 {
-	private int n;
-	private int d;
+	private T obj;
+
+	public T getObj() {
+		return obj;
+	}
+
+	public void setObj(T obj) {
+		this.obj = obj;
+	}
 	
-	public Fraction3(int n, int d)
-	{
-		this.n = n;
-		this.d = d;
-	}
-	public double values()
-	{
-		double res = (double) n / d;
-		return res;
-	}
-	@Override
-	public int compareTo(Fraction3 other) {
-		if(this.values() == other.values())
-			return 0;
-		if(this.values() > other.values())
-			return 1;
-		else
-			return -1;
-	}
-	/*@Override
-	public int compareTo(Fraction3 other) {
-		int diff = (int) (this.values() - other.values());
-		return diff;
-	}*/
-	/*@Override
-	public int compareTo(Fraction3 other) {
-		int diff = (int) (other.values() - this.values());
-		return diff;
-	}*/
+	
 }
-public class Program3
-{
-	public static void main(String[] args)
-	{
-		Fraction3 a = new Fraction3(20,10); 
-		Fraction3 b = new Fraction3(20,20);
+public class Program3 {
+
+	public static void main(String[] args) {
+
+		Box1<Integer> b = new Box1<Integer>();
+		b.setObj(10);
+		System.out.println(b.getObj());
 		
-		int res = a.compareTo(b);
-		System.out.println(res);
+		Box1<Number> b1 = new Box1<Number>();
+		b1.setObj(10.33);
+		System.out.println(b1.getObj());
+		
+		//Box1<Number> b2 = new Box1<Number>(); String is not number
+		//b2.setObj("abc");
+		//System.out.println(b2.getObj());
+		
+		ArrayList<Number> list = new ArrayList<Number>();
+		//list.add("abc");
+		list.add(10);
+		list.add(10.2f);
+		list.add(10.22);
+		
+		for(Number obj : list)
+		{
+			System.out.println(obj);
+		}
 	}
+
 }

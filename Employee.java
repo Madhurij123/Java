@@ -1,46 +1,53 @@
 package clg.dkte;
 
-import java.util.*;
 public class Employee {
+	
 	private int id;
 	private String name;
 	private double salary;
 	
-	private Date joining ;  //Association ---------------------Getting Refereance from Date class---------------------
 	
 	public Employee()
 	{
-     this.id = 0;
-     this.name = null;
-     this.salary = 0.0;
-     this.joining = new Date();   //Creating a Object
+		this();   ///Constructor Chaining
 	}
 	
-	public Employee(int id, String name, double salary, Date joining)
+	public Employee(int id , String name, double salary)
 	{
-		 this.id = id;
-		 this.name = name;
-		 this.salary = salary;;
-		 this.joining = joining;    //It allow tp access in Prameterized Constructor using this
+		this.id = id;
+		this.name =  name;
+		this.salary = salary;
+	}
+	
+	public void display()
+	{
+		System.out.printf("Id: %d name: %s salary: %.2f\n", id, name, salary);
 	}
 
-	public void acceptRecord()
-	{
-		Scanner sc = new Scanner(System.in);
-		System.out.println("Enter a id:");
-		id = sc.nextInt();
+	public static void main1(String[] args) {
 		
-		System.out.println("Enter a name:");
-		name = sc.next();
+		Employee[] arr = new Employee[2];
 		
-		System.out.println("Enter a salary");
-		salary = sc.nextDouble();
+		arr[0] = new Employee(10,"abc",12000.0);
+		arr[1] = new Employee(20,"xyz",120000.0);
 		
-		this.joining.acceptDate();
+		for(Employee arr1 : arr )
+		{
+			arr1.display();
+		}
+
 	}
-	public void printRecord()
+
+	
+	public static void main(String[] args)
 	{
-		System.out.printf("Id:%d\nName:%s\nSalary:%.2f\n", id, name,salary);
-		this.joining.printDate();
+		Employee arr[] = null;
+		arr = new Employee[2];
+		
+		System.out.println(arr[0]);
+		System.out.println(arr[1]);
+
+		
+		//arr[0].display();    ///Throw NullPointerException
 	}
 }

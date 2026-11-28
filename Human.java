@@ -1,21 +1,21 @@
-package com.sunbeam;
+package clg.dkte;
 
 public class Human {
-	private int age; 
-	private int weight; 
+
+	
+	private int age;
 	private int height;
-	public Human() {
-		// TODO Auto-generated constructor stub
-	}
-	public Human(int age, int weight, int height) {
+	private int weight;
+	
+	public Human(int age, int height, int weight)
+	{
 		this.age = age;
-		this.weight = weight;
 		this.height = height;
-	} 
-	//getters / setters 
-	public void display( ) {
-		System.out.printf("Age : %d Weight : %d Height : %d\n",age,weight,height);
+		this.weight = weight;
 	}
 	
-	
+	public void display()
+	{
+		System.out.printf("Age: %d weight : %d height: %d\n", age, weight, weight );
+	}
 }
