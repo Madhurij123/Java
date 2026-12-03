@@ -1,25 +1,28 @@
-package clg.dkte;
-
-interface Prinatble
-{
-	int num = 10;   /* by default field in interface is public,static,final*/
-	void print( );  /*public abstract*/
+interface A{
+    void show(); /* abstract/public */
 }
- class Test implements Prinatble
-{
-  @Override
-	public void print()   //There is complusory to override interface method
-	{
-		System.out.println("Number:"+Prinatble.num);
-	}
-
+interface B{
+    void display();
 }
-public class Interface1 {
+public class Interface1 implements A,B {
 
-	public static void main(String[] args) {
+    @Override
+    public void display() {
+        // TODO Auto-generated method stub
+        System.out.println("Interface A");
+    }
 
-		Prinatble p = new Test();
-		p.print();
-	}
-
+    @Override
+    public void show() {
+        // TODO Auto-generated method stub
+        System.out.println("Interface B");
+    }
+    
+public static void main(String args[])
+{
+     Interface1 a = new Interface1();
+     a.display();
+     a.show();
+}
+    
 }

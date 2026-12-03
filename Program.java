@@ -1,21 +1,18 @@
+public class Program{
+    public static void main(String[] args)
+    {
+      int a = Integer.parseInt(args[0]);
+    int b = Integer.parseInt(args[1]);
+    char op = args[2].charAt(0);
 
-public class Program {
+    switch(op){
+        case '+':
+            System.out.println("aDDITION:"+(a+b));
+            break;
+        default:
+            System.out.println("Invalid ");
+        
+    }
 
-	public static void main(String[] args) {
-		//Variable declaration 
-		double length = 10.0 , breadth = 2.0; 
-		double area; 
-		
-		//area calculation 
-		area = length * breadth; 
-		
-		//System.out.println("Area : " + area);
-		//System.out.printf("Area : %.2f",area);
-		//System.out.println("Length : " + length);
-		//System.out.println("Breadth : " + breadth);
-		//System.out.println("Area : " + area);
-		
-		System.out.println("Length : " + length + " , Breadth : " +  breadth + " , Area : "  + area);
-	}
-
+    }
 }
