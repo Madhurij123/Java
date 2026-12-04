@@ -1,32 +1,42 @@
-public class Student extends Person {
+import java.util.*;
+public class Student {
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Student:");
+        int n = sc.nextInt();
 
-    private String name;
-    private double marks;
+        System.out.println("Subject:");
+        int m = sc.nextInt();
+        int marks[][] = new int[n][m];
 
-    public Student(int id, String name, double marks) {
-        super(id);
-        this.name = name;
-        this.marks = marks;
-    }
+        for(int i = 0; i <n ; i++){
+            System.out.println("Student:"+(i+1));
+            for(int j = 0; j< m;j++){
+                System.out.println("Enter marks of subject:"+(j+1)+":");
 
-    public String getName() {
-        return name;
-    }
+                marks[i][j] = sc.nextInt();
+            }
+        }
 
-    public void setName(String name) {
-        this.name = name;
-    }
 
-    public double getMarks() {
-        return marks;
-    }
+        for(int i = 0; i<n;i++){
+            int total = 0;
+            for(int j = 0; j<m;j++){
+                total += marks[i][j];
+            }
+            System.out.println("Avarage:"+(total/(double)m));
+        }
+        for(int j =0; j< m; j++){
+            int max = marks[0][j];
 
-    public void setMarks(double marks) {
-        this.marks = marks;
-    }
+            for(int i = 1; i< n;i++){
+                if(marks[i][j]>max){
+                    max = marks[i][j];
+                }
+            }
+            System.out.println("Highest marks:"+(j+1)+"="+max);
+        }
 
-    @Override
-    public String toString() {
-        return "Student [id=" + getId() + ", name=" + name + ", marks=" + marks + "]";
     }
 }
