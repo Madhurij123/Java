@@ -1,47 +1,57 @@
 package com.sunbeam;
 
-import java.util.ArrayDeque;
-import java.util.Comparator;
-import java.util.Deque;
-import java.util.PriorityQueue;
-import java.util.Queue;
-
 public class Program {
-
-	public static void main1(String[] args) {
-	// (Elements are retrieved as per priority -- decided by Comparable (Natural Ordering)
-		Queue<String> q = new PriorityQueue<>(); 
-		q.offer("D");
-		q.offer("K");
-		q.offer("T");
-		q.offer("E");
-		
-		while(!q.isEmpty()) {
-			String ele = q.poll(); 
-			System.out.println(ele);
+	public static void delay(int ms)  {
+		try {
+			Thread.sleep(ms);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
+		
 	}
-	public static void main(String[] args) {
-		class StringDescComparator implements Comparator<String>{
+	// thread is by default non-daemon thread (foreground)
+	// daemon (background) threads are for giving services to non-daemon (foreground)
+	 //threads.
+	// when all non-daemon threads in a java process are terminated, the JVM exits.
+	// due to this all daemon threads are automatically (forcefully) terminated.
+	// main thread is non-daemon thread (foreground)
 
+	public static void main(String[] args) {
+		class MyThread extends Thread{
 			@Override
-			public int compare(String x, String y) {
-				int diff = y.compareTo(x); 
-				return diff; 
+			public void run() {
+				for(int i = 1 ; i <= 8 ; i++) {
+					System.out.println("  MY: "+i);
+					delay(1000); 
+				}
 			}
+
 			
 		}
-		//(Elements are retrieved as per priority -- decided by given Comparator)
-		Queue<String> q = new PriorityQueue<>(new StringDescComparator()); 
-		q.offer("D");
-		q.offer("K");
-		q.offer("T");
-		q.offer("E");
+		MyThread th1 = new MyThread();
+		th1.setDaemon(false); // default 
+		th1.start();
 		
-		while(!q.isEmpty()) {
-			String ele = q.poll(); 
-			System.out.println(ele);
+		class YourRunnable implements Runnable{
+
+			@Override
+			public void run() {
+				for(int i = 1 ; i <= 10 ; i++) {
+					System.out.println("Your: "+i);
+					delay(1000); 
+				}
+			}
 		}
+		Thread th2 = new Thread(new YourRunnable()); 
+		th2.setDaemon(true);
+		th2.start();
+		
+		for(int i = 1 ; i <= 5 ; i++) {
+			System.out.println("Main: "+i);
+			delay(1000); 
+		}
+
 	}
 
 }
