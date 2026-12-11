@@ -1,85 +1,68 @@
-package clg.dkte;
-import java.util.*;
-public class Book{
+package com.sunbeam;
 
-	private int bookId;
-	private String title;
-	private String author;
-	private Date joining;  //Association
+import java.util.Objects;
+
+public class Book implements Comparable<Book> {
+	private int id; 
+	private String name; 
+	private String subject; 
+	private double price; 
 	
-	public Book()
-	{
-		System.out.println("public Book()");
-		joining = new Date();
-
+	public Book() {
+		// TODO Auto-generated constructor stub
 	}
-
-	public Book(int bookId, String title, String author, Date joining) {
-		super();
-		this.bookId = bookId;
-		this.title = title;
-		this.author = author;
-		this.joining = joining;
+	public Book(int id, String name, String subject, double price) {
+		this.id = id;
+		this.name = name;
+		this.subject = subject;
+		this.price = price;
+	}
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public String getSubject() {
+		return subject;
+	}
+	public void setSubject(String subject) {
+		this.subject = subject;
+	}
+	public double getPrice() {
+		return price;
+	}
+	public void setPrice(double price) {
+		this.price = price;
+	}
+	//It is strongly recommended (though not required) 
+	//that natural orderings be consistent with equals.
+	@Override
+	public boolean equals(Object obj) {
+		if(this == obj)
+		   return true; 
+		if(obj == null)
+		   return false; 
+		if(!(obj instanceof Book))
+		   return false; 
+		Book other = (Book) obj;
+		return this.id == other.id; 
 	}
 	
-	
-	public int getBookId() {
-		return bookId;
+	@Override
+	public String toString() {
+		return "Book [id=" + id + ", name=" + name + ", subject=" + subject + ", price=" + price + "]";
 	}
-
-	public void setBookId(int bookId) {
-		this.bookId = bookId;
+	@Override
+	public int compareTo(Book o) {
+		int diff = this.id - o.id; 
+		return diff; 
 	}
-
-	public String getTitle() {
-		return title;
-	}
-
-	public void setTitle(String title) {
-		this.title = title;
-	}
-
-	public String getAuthor() {
-		return author;
-	}
-
-	public void setAuthor(String author) {
-		this.author = author;
-	}
-
-	public Date getJoining() {
-		return joining;
-	}
-
-	public void setJoining(Date joining) {
-		this.joining = joining;
-	}
-
-	public void acceptRecord()
-	{
-		Scanner sc = new Scanner(System.in);
-		System.out.println("Enter a Book id:");
-		bookId = sc.nextInt();
-		System.out.println("Enter a titile:");
-		title = sc.next();
-		
-		System.out.println("Enter a author:");
-		author = sc.next();
-		this.joining.acceptDate();
-	}
-	public void display()
-	{
-		System.out.println("Book Id:"+bookId);
-		System.out.println("Book Title:"+title);
-		System.out.println("Book Author:"+author);
-        this.joining.display();		
-	}
-
-	public int getYear() {
-		Date.getYear();
-		return 0;
-	}
-
-
 	
 }
