@@ -1,36 +1,18 @@
-package com.sunbeam;
+public class Program{
+    public static void main(String[] args)
+    {
+      int a = Integer.parseInt(args[0]);
+    int b = Integer.parseInt(args[1]);
+    char op = args[2].charAt(0);
 
-import java.util.ArrayDeque;
-import java.util.Deque;
+    switch(op){
+        case '+':
+            System.out.println("aDDITION:"+(a+b));
+            break;
+        default:
+            System.out.println("Invalid ");
+        
+    }
 
-public class Program {
-
-	public static void main1(String[] args) {
-		//Deque as a stack 
-		Deque<Integer> q = new ArrayDeque<>(); 
-		q.offerFirst(10);
-		q.offerFirst(20);
-		q.offerFirst(30);
-		q.offerFirst(40);
-		
-		while(!q.isEmpty()) {
-			Integer e = q.poll(); 
-			System.out.println(e);
-		}
-	}
-	public static void main(String[] args) {
-		//Deque as queue 
-		Deque<Integer> q = new ArrayDeque<>(); 
-		q.offerLast(10);
-		q.offerLast(20);
-		q.offerLast(30);
-		q.offerLast(40);
-		
-		
-		while(!q.isEmpty()) {
-			Integer e = q.poll(); 
-			System.out.println(e);
-		}
-	}
-
+    }
 }
